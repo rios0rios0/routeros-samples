@@ -1,0 +1,3 @@
+kind: 'Changed'
+body: 'refreshed the CI section of `AGENTS.md` to keep only what the workflow files do not show and drop the repeated note about missing `.rsc` linting'
+time: '2026-12-07T09:04:43.243772008Z'
