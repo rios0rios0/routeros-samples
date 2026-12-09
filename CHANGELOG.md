@@ -22,6 +22,16 @@ Exceptions are acceptable depending on the circumstances (critical bug fixes tha
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-09
+
+### Added
+
+- added `.gitignore` with the shared ignore rules of `rios0rios0/pipelines`
+
+### Changed
+
+- refreshed the CI section of `AGENTS.md` to keep only what the workflow files do not show and drop the repeated note about missing `.rsc` linting
+
 ## [0.5.2] - 2026-11-04
 
 ### Changed
