@@ -80,11 +80,20 @@ The script will automatically detect all PPPoE and DHCP WAN links and configure 
 
 ## Network Architecture
 
+**Layer 7 Filter (single-WAN + segmented LAN):**
+
+```
+ISP ──► ether1 (WAN) ──► MikroTik RB750 ──► ether2 (Open LAN) ──► Unrestricted Host
+                                  │
+                                  └──► Bridge (ether3-5) ──► Protected LAN
+```
+
+**Load Balancer (dual-WAN):**
+
 ```
 ISP 1 ──► ether1 (WAN1) ──┐
-                           ├──► MikroTik RB750 ──► Bridge (ether3-5) ──► Protected LAN
-ISP 2 ──► ether2 (WAN2) ──┘         │
-                                     └──► ether2 (Open LAN) ──► Unrestricted Host
+                           ├──► MikroTik RB750 ──► Bridge (ether3-5) ──► LAN
+ISP 2 ──► ether2 (WAN2) ──┘
 ```
 
 ## Contributing
