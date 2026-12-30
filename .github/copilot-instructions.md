@@ -12,7 +12,7 @@ There is no build system or package manager. All scripts are standalone `.rsc` f
 # Upload the .rsc file to the device via SCP
 scp my-script.rsc admin@<router-ip>:/
 
-# SSH into the router and import the script (takes <5 seconds)
+# SSH into the router and import the script
 ssh admin@<router-ip>
 /import file-name=my-script.rsc
 ```
@@ -44,12 +44,6 @@ ssh admin@<router-ip>
 - **No automated linting or testing exists** in this repository -- all validation is manual
 - A `release.yaml` workflow creates releases automatically on push to `main`
 
-### Expected Timing
-
-- **SCP file transfer**: <1 second for small `.rsc` files
-- **`/import` execution**: 1-10 seconds depending on config size
-- **Auto-balance script**: <5 seconds on live hardware
-
 ## Repository Structure
 
 ```
@@ -62,6 +56,7 @@ routeros-samples/
 │   ├── AUTO-BALANCE.rsc     # Standalone script: auto-discovers PPPoE + DHCP WANs, builds PCC rules
 │   └── RB750Gr3.rsc         # RB750Gr3 config (RouterOS 6.47.10) - dual-WAN PCC load balancing
 ├── .github/
+│   ├── CODEOWNERS              # @rios0rios0 owns every path
 │   ├── copilot-instructions.md
 │   ├── skills/
 │   │   └── code-review/
